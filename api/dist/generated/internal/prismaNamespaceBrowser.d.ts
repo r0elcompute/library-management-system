@@ -15,6 +15,9 @@ export declare const ModelName: {
     readonly Genre: "Genre";
     readonly Book: "Book";
     readonly Review: "Review";
+    readonly BorrowRequest: "BorrowRequest";
+    readonly Space: "Space";
+    readonly Booking: "Booking";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export declare const TransactionIsolationLevel: {
@@ -64,6 +67,40 @@ export declare const ReviewScalarFieldEnum: {
     readonly createdAt: "createdAt";
 };
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum];
+export declare const BorrowRequestScalarFieldEnum: {
+    readonly id: "id";
+    readonly status: "status";
+    readonly dueDate: "dueDate";
+    readonly returnedAt: "returnedAt";
+    readonly fineAmount: "fineAmount";
+    readonly userId: "userId";
+    readonly bookId: "bookId";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type BorrowRequestScalarFieldEnum = (typeof BorrowRequestScalarFieldEnum)[keyof typeof BorrowRequestScalarFieldEnum];
+export declare const SpaceScalarFieldEnum: {
+    readonly id: "id";
+    readonly name: "name";
+    readonly description: "description";
+    readonly capacity: "capacity";
+    readonly isActive: "isActive";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type SpaceScalarFieldEnum = (typeof SpaceScalarFieldEnum)[keyof typeof SpaceScalarFieldEnum];
+export declare const BookingScalarFieldEnum: {
+    readonly id: "id";
+    readonly date: "date";
+    readonly startTime: "startTime";
+    readonly endTime: "endTime";
+    readonly status: "status";
+    readonly userId: "userId";
+    readonly spaceId: "spaceId";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";

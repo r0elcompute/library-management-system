@@ -164,6 +164,9 @@ export declare const ModelName: {
     readonly Genre: "Genre";
     readonly Book: "Book";
     readonly Review: "Review";
+    readonly BorrowRequest: "BorrowRequest";
+    readonly Space: "Space";
+    readonly Booking: "Booking";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export interface TypeMapCb<GlobalOmitOptions = {}> extends runtime.Types.Utils.Fn<{
@@ -176,7 +179,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         omit: GlobalOmitOptions;
     };
     meta: {
-        modelProps: "user" | "genre" | "book" | "review";
+        modelProps: "user" | "genre" | "book" | "review" | "borrowRequest" | "space" | "booking";
         txIsolationLevel: TransactionIsolationLevel;
     };
     model: {
@@ -476,6 +479,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
                 };
             };
         };
+        BorrowRequest: {
+            payload: Prisma.$BorrowRequestPayload<ExtArgs>;
+            fields: Prisma.BorrowRequestFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.BorrowRequestFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.BorrowRequestFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload>;
+                };
+                findFirst: {
+                    args: Prisma.BorrowRequestFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.BorrowRequestFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload>;
+                };
+                findMany: {
+                    args: Prisma.BorrowRequestFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload>[];
+                };
+                create: {
+                    args: Prisma.BorrowRequestCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload>;
+                };
+                createMany: {
+                    args: Prisma.BorrowRequestCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.BorrowRequestCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload>[];
+                };
+                delete: {
+                    args: Prisma.BorrowRequestDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload>;
+                };
+                update: {
+                    args: Prisma.BorrowRequestUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.BorrowRequestDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.BorrowRequestUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.BorrowRequestUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload>[];
+                };
+                upsert: {
+                    args: Prisma.BorrowRequestUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BorrowRequestPayload>;
+                };
+                aggregate: {
+                    args: Prisma.BorrowRequestAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateBorrowRequest>;
+                };
+                groupBy: {
+                    args: Prisma.BorrowRequestGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.BorrowRequestGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.BorrowRequestCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.BorrowRequestCountAggregateOutputType> | number;
+                };
+            };
+        };
+        Space: {
+            payload: Prisma.$SpacePayload<ExtArgs>;
+            fields: Prisma.SpaceFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.SpaceFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.SpaceFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload>;
+                };
+                findFirst: {
+                    args: Prisma.SpaceFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.SpaceFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload>;
+                };
+                findMany: {
+                    args: Prisma.SpaceFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload>[];
+                };
+                create: {
+                    args: Prisma.SpaceCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload>;
+                };
+                createMany: {
+                    args: Prisma.SpaceCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.SpaceCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload>[];
+                };
+                delete: {
+                    args: Prisma.SpaceDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload>;
+                };
+                update: {
+                    args: Prisma.SpaceUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload>;
+                };
+                deleteMany: {
+                    args: Prisma.SpaceDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.SpaceUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.SpaceUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload>[];
+                };
+                upsert: {
+                    args: Prisma.SpaceUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$SpacePayload>;
+                };
+                aggregate: {
+                    args: Prisma.SpaceAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateSpace>;
+                };
+                groupBy: {
+                    args: Prisma.SpaceGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.SpaceGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.SpaceCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.SpaceCountAggregateOutputType> | number;
+                };
+            };
+        };
+        Booking: {
+            payload: Prisma.$BookingPayload<ExtArgs>;
+            fields: Prisma.BookingFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.BookingFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.BookingFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload>;
+                };
+                findFirst: {
+                    args: Prisma.BookingFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.BookingFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload>;
+                };
+                findMany: {
+                    args: Prisma.BookingFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload>[];
+                };
+                create: {
+                    args: Prisma.BookingCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload>;
+                };
+                createMany: {
+                    args: Prisma.BookingCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.BookingCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload>[];
+                };
+                delete: {
+                    args: Prisma.BookingDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload>;
+                };
+                update: {
+                    args: Prisma.BookingUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.BookingDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.BookingUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.BookingUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload>[];
+                };
+                upsert: {
+                    args: Prisma.BookingUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$BookingPayload>;
+                };
+                aggregate: {
+                    args: Prisma.BookingAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateBooking>;
+                };
+                groupBy: {
+                    args: Prisma.BookingGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.BookingGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.BookingCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.BookingCountAggregateOutputType> | number;
+                };
+            };
+        };
     };
 } & {
     other: {
@@ -547,6 +772,40 @@ export declare const ReviewScalarFieldEnum: {
     readonly createdAt: "createdAt";
 };
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum];
+export declare const BorrowRequestScalarFieldEnum: {
+    readonly id: "id";
+    readonly status: "status";
+    readonly dueDate: "dueDate";
+    readonly returnedAt: "returnedAt";
+    readonly fineAmount: "fineAmount";
+    readonly userId: "userId";
+    readonly bookId: "bookId";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type BorrowRequestScalarFieldEnum = (typeof BorrowRequestScalarFieldEnum)[keyof typeof BorrowRequestScalarFieldEnum];
+export declare const SpaceScalarFieldEnum: {
+    readonly id: "id";
+    readonly name: "name";
+    readonly description: "description";
+    readonly capacity: "capacity";
+    readonly isActive: "isActive";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type SpaceScalarFieldEnum = (typeof SpaceScalarFieldEnum)[keyof typeof SpaceScalarFieldEnum];
+export declare const BookingScalarFieldEnum: {
+    readonly id: "id";
+    readonly date: "date";
+    readonly startTime: "startTime";
+    readonly endTime: "endTime";
+    readonly status: "status";
+    readonly userId: "userId";
+    readonly spaceId: "spaceId";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";
@@ -570,8 +829,13 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>;
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>;
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>;
+export type EnumBorrowStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BorrowStatus'>;
+export type ListEnumBorrowStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BorrowStatus[]'>;
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>;
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>;
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>;
+export type EnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus'>;
+export type ListEnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus[]'>;
 export type BatchPayload = {
     count: number;
 };
@@ -604,6 +868,9 @@ export type GlobalOmitConfig = {
     genre?: Prisma.GenreOmit;
     book?: Prisma.BookOmit;
     review?: Prisma.ReviewOmit;
+    borrowRequest?: Prisma.BorrowRequestOmit;
+    space?: Prisma.SpaceOmit;
+    booking?: Prisma.BookingOmit;
 };
 export type LogLevel = 'info' | 'query' | 'warn' | 'error';
 export type LogDefinition = {

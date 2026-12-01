@@ -6,3 +6,6 @@ export type User = Prisma.UserModel;
 export type Genre = Prisma.GenreModel;
 export type Book = Prisma.BookModel;
 export type Review = Prisma.ReviewModel;
+export type BorrowRequest = Prisma.BorrowRequestModel;
+export type Space = Prisma.SpaceModel;
+export type Booking = Prisma.BookingModel;

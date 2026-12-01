@@ -12,6 +12,20 @@ enum Role {
   LIBRARIAN
 }
 
+enum BorrowStatus {
+  REQUESTED
+  APPROVED
+  BORROWED
+  RETURNED
+  REJECTED
+}
+
+enum BookingStatus {
+  REQUESTED
+  CONFIRMED
+  CANCELLED
+}
+
 model User {
   id           String   @id @default(uuid()) @db.Uuid
   name         String
@@ -20,6 +34,8 @@ model User {
   role         Role     @default(PATRON)
 
   reviews      Review[]
+  borrowRequests BorrowRequest[]
+  bookings      Booking[]
 
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
@@ -49,6 +65,7 @@ model Book {
   genre         Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
 
   reviews       Review[]
+  borrowRequests BorrowRequest[]
 
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
@@ -69,4 +86,49 @@ model Review {
 
   @@unique([userId, bookId])
   @@index([bookId])
+}
+
+model BorrowRequest {
+  id         String       @id @default(uuid()) @db.Uuid
+  status     BorrowStatus @default(REQUESTED)
+  dueDate    DateTime
+  returnedAt DateTime?
+  fineAmount Float        @default(0)
+  userId     String       @db.Uuid
+  bookId     String       @db.Uuid
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book       Book         @relation(fields: [bookId], references: [id], onDelete: Restrict)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  @@index([userId, status])
+  @@index([bookId, status])
+}
+
+model Space {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String    @unique
+  description String?
+  capacity    Int       @default(1)
+  isActive    Boolean   @default(true)
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Booking {
+  id        String        @id @default(uuid()) @db.Uuid
+  date      DateTime      @db.Date
+  startTime String
+  endTime   String
+  status    BookingStatus @default(REQUESTED)
+  userId    String        @db.Uuid
+  spaceId   String        @db.Uuid
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space     Space         @relation(fields: [spaceId], references: [id], onDelete: Restrict)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([spaceId, date, status])
+  @@index([userId, date])
 }

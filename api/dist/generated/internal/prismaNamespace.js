@@ -27,7 +27,10 @@ export const ModelName = {
     User: 'User',
     Genre: 'Genre',
     Book: 'Book',
-    Review: 'Review'
+    Review: 'Review',
+    BorrowRequest: 'BorrowRequest',
+    Space: 'Space',
+    Booking: 'Booking'
 };
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
     ReadUncommitted: 'ReadUncommitted',
@@ -70,6 +73,37 @@ export const ReviewScalarFieldEnum = {
     bookId: 'bookId',
     userId: 'userId',
     createdAt: 'createdAt'
+};
+export const BorrowRequestScalarFieldEnum = {
+    id: 'id',
+    status: 'status',
+    dueDate: 'dueDate',
+    returnedAt: 'returnedAt',
+    fineAmount: 'fineAmount',
+    userId: 'userId',
+    bookId: 'bookId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const SpaceScalarFieldEnum = {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    capacity: 'capacity',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const BookingScalarFieldEnum = {
+    id: 'id',
+    date: 'date',
+    startTime: 'startTime',
+    endTime: 'endTime',
+    status: 'status',
+    userId: 'userId',
+    spaceId: 'spaceId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
 };
 export const SortOrder = {
     asc: 'asc',

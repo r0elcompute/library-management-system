@@ -2,12 +2,36 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useReadingList } from '../context/useReadingList.js'
 
+const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+
 function ReadingListPage() {
   const { books, removeBook, clearList } = useReadingList()
   const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  function requestBorrow() {
-    setMessage('Your borrow request is ready. Please ask a librarian to complete checkout; online borrowing is not connected yet.')
+  async function requestBorrow() {
+    setSubmitting(true)
+    setMessage('')
+    setError('')
+    try {
+      const response = await fetch(`${apiUrl}/borrow-requests`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
+        },
+        body: JSON.stringify({ bookIds: books.map((book) => book.id) }),
+      })
+      const payload = await response.json()
+      if (!response.ok) throw new Error(Array.isArray(payload.message) ? payload.message.join(', ') : payload.message || 'Borrow request could not be submitted.')
+      setMessage(`Borrow request submitted for ${Array.isArray(payload) ? payload.length : books.length} book${books.length === 1 ? '' : 's'}.`)
+      clearList()
+    } catch (submitError) {
+      setError(submitError.message || 'Unable to reach the borrowing service.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -40,9 +64,10 @@ function ReadingListPage() {
           </div>
           <div className="borrow-panel">
             <div><h2>Ready for a new read?</h2><p>Bring your list to the library to check out your selections.</p></div>
-            <button className="button button--dark" type="button" onClick={requestBorrow}>Request these books</button>
+            <button className="button button--dark" type="button" onClick={requestBorrow} disabled={submitting}>{submitting ? 'Submitting…' : 'Request these books'}</button>
           </div>
           {message && <p className="form-success" role="status">{message}</p>}
+          {error && <p className="form-error" role="alert">{error}</p>}
         </>
       )}
     </section>
