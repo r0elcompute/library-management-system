@@ -1,0 +1,4 @@
+ALTER TABLE "User" RENAME COLUMN "passwordHash" TO "password";
+
+ALTER TABLE "Book"
+ADD COLUMN "totalCopies" INTEGER NOT NULL DEFAULT 1;
