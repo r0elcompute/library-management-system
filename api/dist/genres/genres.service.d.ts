@@ -1,0 +1,44 @@
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateGenreDto } from './dto/create-genre.dto.js';
+import { UpdateGenreDto } from './dto/update-genre.dto.js';
+export declare class GenresService {
+    private readonly prisma;
+    constructor(prisma: PrismaService);
+    create(createGenreDto: CreateGenreDto): import("../generated/models.js").Prisma__GenreClient<{
+        id: string;
+        name: string;
+        createdAt: Date;
+        updatedAt: Date;
+        description: string | null;
+    }, never, import("@prisma/client/runtime/client").DefaultArgs, {
+        omit: import("../generated/internal/prismaNamespace.js").GlobalOmitConfig | undefined;
+    }>;
+    findAll(): import("../generated/internal/prismaNamespace.js").PrismaPromise<{
+        id: string;
+        name: string;
+        createdAt: Date;
+        updatedAt: Date;
+        description: string | null;
+    }[]>;
+    findOne(id: string): Promise<{
+        id: string;
+        name: string;
+        createdAt: Date;
+        updatedAt: Date;
+        description: string | null;
+    }>;
+    update(id: string, updateGenreDto: UpdateGenreDto): Promise<{
+        id: string;
+        name: string;
+        createdAt: Date;
+        updatedAt: Date;
+        description: string | null;
+    }>;
+    remove(id: string): Promise<{
+        id: string;
+        name: string;
+        createdAt: Date;
+        updatedAt: Date;
+        description: string | null;
+    }>;
+}

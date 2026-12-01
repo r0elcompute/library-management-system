@@ -6,10 +6,10 @@ export default defineConfig({
 
 	migrations: {
 		path: "prisma/migrations",
-		seed: "tsx prima/seed.ts",
+		seed: "tsx prisma/seed.ts",
 	},
 
 	datasource: {
-		url: env("DATABASE_URL_UNPOOLED");
+		url: env("DATABASE_URL_UNPOOLED"),
 	},
 });
