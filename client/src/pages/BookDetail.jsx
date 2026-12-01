@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { useReadingList } from '../context/useReadingList.js'
 
 const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
 function BookDetail() {
   const { id } = useParams()
+  const { books, addBook } = useReadingList()
   const [book, setBook] = useState(null)
   const [status, setStatus] = useState('loading')
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
   const [coverFailed, setCoverFailed] = useState(false)
+  const [savedMessage, setSavedMessage] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -65,6 +68,10 @@ function BookDetail() {
           </dl>
           {book.description && <p className="detail-description">{book.description}</p>}
           <p className="detail-note"><span className="availability-dot" aria-hidden="true" /> Loan availability is not currently tracked by this catalog.</p>
+          <button className="button button--dark detail-save" type="button" onClick={() => { addBook(book); setSavedMessage(books.some((savedBook) => savedBook.id === book.id) ? 'Already in your reading list.' : 'Added to your reading list.') }}>
+            {books.some((savedBook) => savedBook.id === book.id) ? 'Saved to reading list' : 'Add to reading list'}
+          </button>
+          {savedMessage && <p className="form-success detail-saved-message" role="status">{savedMessage}</p>}
         </div>
       </div>
     </section>
